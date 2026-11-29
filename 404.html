@@ -92,31 +92,13 @@ h1{font-size:clamp(1.55rem,5.6vw,2.4rem);font-weight:800;letter-spacing:-.04em;l
 h1 em{font-style:normal;color:var(--accent)}
 .lead{max-width:480px;margin-top:14px;color:var(--txt2);font-size:clamp(.9rem,3.6vw,1rem);line-height:1.7}
 
-/* Adres çubuğu tarzı bilgi kartı */
-.addr{width:100%;max-width:480px;margin-top:26px;background:var(--surface);border:1px solid var(--border2);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;text-align:left}
-.addr-bar{display:flex;align-items:center;gap:12px;padding:14px 16px;min-width:0}
-.addr-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 4px rgba(229,72,77,.16)}
-.addr-url{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 .8rem 'JetBrains Mono',monospace;color:var(--txt3)}
-.addr-url b{color:var(--txt);font-weight:600}
-.addr-badge{flex:none;padding:4px 10px;border-radius:8px;background:rgba(229,72,77,.12);color:#D93036;font:700 .72rem 'JetBrains Mono',monospace;letter-spacing:.06em}
-[data-theme="dark"] .addr-badge{color:#FF7B80}
-.addr-foot{display:flex;border-top:1px solid var(--border);background:var(--surface2)}
-.addr-foot div{flex:1;min-width:0;padding:11px 16px}
-.addr-foot div+div{border-left:1px solid var(--border)}
-.addr-foot small{display:block;font:500 .62rem 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);margin-bottom:3px}
-.addr-foot b{font:600 .82rem 'Sora',sans-serif;letter-spacing:-.01em;color:var(--txt)}
-
-.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px;width:100%}
+.actions{display:flex;justify-content:center;margin-top:34px;width:100%}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 26px;border-radius:14px;font:700 .92rem 'Sora',sans-serif;border:1px solid transparent;transition:transform .2s,box-shadow .25s,background .2s,border-color .2s}
 .btn svg{transition:transform .25s}
 .btn.p{background:var(--accent);color:var(--on-accent);box-shadow:var(--glow)}
 .btn.p:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(var(--aRgb),.4),0 16px 34px rgba(var(--aRgb),.32)}
 .btn.p:hover svg{transform:translateX(3px)}
-.btn.s{background:var(--surface);color:var(--txt);border-color:var(--border2)}
-.btn.s:hover{transform:translateY(-2px);border-color:rgba(var(--aRgb),.5);box-shadow:var(--shadow)}
-.btn.s:hover svg{transform:translateX(-3px)}
 .btn:active{transform:scale(.97)}
-@media(max-width:480px){.btn{flex:1 1 100%}}
 
 footer{position:relative;z-index:2;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:center;font:500 .68rem 'JetBrains Mono',monospace;color:var(--txt3);border-top:1px solid var(--border);background:var(--nav)}
 #coord{font-variant-numeric:tabular-nums;color:var(--accent)}
@@ -167,25 +149,10 @@ footer{position:relative;z-index:2;padding:18px 20px calc(18px + env(safe-area-i
   <h1 class="rise" style="--d:2">Sayfa <em>bulunamadı</em></h1>
   <p class="lead rise" style="--d:3">Aradığınız adres taşınmış, kaldırılmış ya da yanlış yazılmış olabilir. Ana sayfaya dönerek programlara ulaşabilirsiniz.</p>
 
-  <div class="addr rise" style="--d:4">
-    <div class="addr-bar">
-      <span class="addr-dot" aria-hidden="true"></span>
-      <span class="addr-url" id="url"><b id="host">emvalis.github.io</b><span id="path"></span></span>
-      <span class="addr-badge">404</span>
-    </div>
-    <div class="addr-foot">
-      <div><small>Durum</small><b>Sayfa bulunamadı</b></div>
-      <div><small>Yanıt</small><b>HTTP 404</b></div>
-    </div>
-  </div>
-
   <div class="actions rise" style="--d:5">
     <a class="btn p" href="/">Ana sayfaya dön
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <button class="btn s" id="backBtn" type="button">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Önceki sayfa
-    </button>
   </div>
 
 </main>
@@ -200,13 +167,6 @@ footer{position:relative;z-index:2;padding:18px 20px calc(18px + env(safe-area-i
 const $=s=>document.querySelector(s),root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* İstenen adres (textContent ile güvenli). Yerel dosya yolu asla gösterilmez. */
-(()=>{const web=/^https?:$/.test(location.protocol);
- const full=web?decodeURIComponentSafe(location.pathname+location.search).slice(0,160):'/…';
- if(web)$('#host').textContent=location.host;
- $('#path').textContent=full==='/'?'':full;
- $('#url').title=(web?location.host:'emvalis.github.io')+full})();
-function decodeURIComponentSafe(s){try{return decodeURIComponent(s)}catch(e){return s}}
 
 /* Tema düğmesi */
 const btn=$('#themeBtn'),meta=$('#themeColorMeta');
@@ -214,8 +174,6 @@ function paint(){const d=root.getAttribute('data-theme')==='dark';btn.textConten
 paint();
 btn.addEventListener('click',()=>{const t=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',t);paint();try{localStorage.setItem('emv',t)}catch(e){}});
 
-/* Geri düğmesi: geçmiş yoksa ana sayfaya */
-$('#backBtn').addEventListener('click',()=>{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href='/'});
 
 /* Kontur (eş yükselti) çizgileri */
 const svg=$('#contours'),W=1440,H=900,NS='http://www.w3.org/2000/svg';
