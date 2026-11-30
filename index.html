@@ -550,7 +550,8 @@ const MODULE_URLS={
   mesai:'https://emvalis.github.io/fazla-mesai/',
   rotasyon:'https://emvalis.github.io/rotasyon/',
   hisseli:'https://emvalis.github.io/hisseli-satis/',
-  kat:'https://emvalis.github.io/kat-irtifaki/'
+  kat:'https://emvalis.github.io/kat-irtifaki/',
+  etiket:'https://emvalis.github.io/etiket/'
 };
 
 const ICONS={
@@ -574,8 +575,7 @@ const MODS=[
  {id:'mesai',n:'Fazla Mesai',c:'Personel',i:'mesai',d:'Personel fazla mesai çizelgelerini tek tıkla hesaplayın ve raporlayın.',k:'çizelge rapor'},
  {id:'rotasyon',n:'Rotasyon',c:'Personel',i:'rot',d:'Personel rotasyonlarını kolayca planlayın ve takip edin.',k:'görev atama'},
  {id:'hisse',n:'Hisse Hatası Düzeltme',c:'Tapu',i:'hisse',soon:true,d:'Hatalı hisse (pay/payda) kayıtlarını tespit edin ve düzeltin.',k:'hata düzeltme taşınmaz pay sicil'},
- {id:'etiket',n:'Etiket',c:'Baskı',i:'etiket',soon:true,d:'Arşiv belgelerinize özel etiketleri A4 veya Postek formatında basın.',k:'baskı a4 postek yazdır',
-  subs:[['A — A4 Format','Standart A4 sayfa düzeni'],['B — Postek Format','Etiket yazıcısı için düzen']]}
+ {id:'etiket',n:'Etiket',c:'Baskı',i:'etiket',d:'Arşiv belgelerinize özel etiketleri A4 veya Postek formatında basın.',k:'baskı a4 postek yazdır etiket'}
 ];
 const $=s=>document.querySelector(s), ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},raw(k){try{return localStorage.getItem(k)}catch(e){return null}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 MODS.forEach(m=>{if(!m.subs&&!MODULE_URLS[m.id])m.soon=true}); // adresi tanımsız modül 'Yakında' olur, ölü kart kalmaz
