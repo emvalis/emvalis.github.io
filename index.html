@@ -441,35 +441,42 @@ a.cname:focus-visible{outline:none}
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web",
             "inLanguage": "tr-TR",
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "TRY"
-            }
-          },
-
-
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "item": {
-              "@type": "SoftwareApplication",
-              "name": "Etiket",
-              "url": "https://emvalis.github.io/etiket/",
-              "description": "Arşiv belgeleri için özel etiketleri A4 veya Postek formatında hazırlar ve basar.",
-              "applicationCategory": "BusinessApplication",
-              "operatingSystem": "Web",
-              "inLanguage": "tr-TR",
-              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" }
-            }
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" }
           }
-
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Etiket",
+            "url": "https://emvalis.github.io/etiket/",
+            "description": "Arşiv belgeleri için özel etiketleri A4 veya Postek formatında hazırlar ve basar.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "tr-TR",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "İfade Tutanağı",
+            "url": "https://emvalis.github.io/ifade-tutanagi/",
+            "description": "Tanık ifade tutanaklarını hazırlar ve Word (.docx) olarak indirir.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "tr-TR",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" }
+          }
         }
       ]
     }
   ]
 }
-</script>
+</script>      
 
 </head>
 <body>
@@ -568,7 +575,8 @@ const MODULE_URLS={
   rotasyon:'https://emvalis.github.io/rotasyon/',
   hisseli:'https://emvalis.github.io/hisseli-satis/',
   kat:'https://emvalis.github.io/kat-irtifaki/',
-  etiket:'https://emvalis.github.io/etiket/'
+  etiket:'https://emvalis.github.io/etiket/',
+  ifade:'https://emvalis.github.io/ifade-tutanagi/'
 };
 
 const ICONS={
@@ -584,7 +592,8 @@ parsel:'<path d="M3 7l7-3 4 1.5L21 4v12l-7 4-4-1.5L3 20z"/><path d="M10 4v14.5M1
 function parcel(i){let s=i*9301+49297;const R=()=>(s=(s*9301+49297)%233280)/233280,n=5+i%3,p=[];for(let k=0;k<n;k++){const a=k/n*Math.PI*2+R()*.5,r=14+R()*8;p.push([35+Math.cos(a)*r*1.5,23+Math.sin(a)*r])}return `<polygon points="${p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}"/>`+p.map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="1.8"/>`).join('')}
 const MODS=[
  {id:'ilmuhaber',n:'İlmuhaber',c:'Belge',i:'belge',soon:true ,d:'İlmühaber belgelerini tek tıkla otomatik oluşturun.',k:'ilmuhaber ilmühaber tapu sicil muhtar azalar kimlik tespit'},
- {id:'komsu',n:'Komşu Parsel Tutanağı',c:'Belge',i:'parsel',d:'Komşu parsellere ait tanık tutanaklarını tek tıkla otomatik oluşturun.',k:'komşu parsel tutanak'},
+
+  {id:'ifade',n:'İfade Tutanağı',c:'Belge',i:'belge',d:'Tanık ifade tutanaklarını tek tıkla otomatik oluşturun; beyan metnini kartlara tıklayarak hazırlayın.',k:'ifade tutanak tanık malik beyan hak sahibi ek-1 word docx'},
  {id:'hisseli',n:'Hisseli Satış Hesaplama',c:'Tapu',i:'pasta',d:'Hisseli satışlarda alıcı paylarını tam kesirle hesaplayın, Takbis için pay ve payda değerlerini alın.',k:'hisseli satış hesaplama pay payda çıkartma oran m2 alıcı satıcı takbis'},{id:'kat',n:'Kat İrtifakı',c:'Belge',i:'kat',d:'Kat irtifakı ve kat mülkiyeti işlemleri için Takbis uyumlu KİKM dosyası hazırlayın.',k:'irtifak mülkiyet takbis kikm dosya'},
  
  {id:'imar',n:'İmar',c:'İmar',i:'imar',soon:true ,d:'Maliklere ait özel sorgu dosyalarını Netcad imar modülüne yüklenecek formata dönüştürün.',k:'kadastro takbis netcad malik özel sorgu veri birleştir',
