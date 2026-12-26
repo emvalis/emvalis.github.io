@@ -40,7 +40,7 @@
    "purpose": "maskable"
   },
   {
-   "src": "favicon.svg",
+   "src": "icons/favicon.svg",
    "sizes": "any",
    "type": "image/svg+xml"
   }

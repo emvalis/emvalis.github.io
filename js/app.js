@@ -1,3 +1,6 @@
+/* Telefon/tablet: hafif mod */
+const LITE=matchMedia('(max-width:900px),(hover:none) and (pointer:coarse)').matches;
+document.documentElement.classList.toggle('lite',LITE);
 /* ─── Veri ─── */
 const MODULE_URLS={
   cad:'https://emvalis.github.io/emvalis-cad/',
@@ -453,6 +456,9 @@ addEventListener('focus',tick);
  addEventListener('online',()=>toast('Tekrar çevrimiçisiniz'));
  addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>8),{passive:true});
 })();
+
+/* Geri tuşuyla dönünce açık pencere / kilitli kaydırma kalmasın */
+addEventListener('pageshow',e=>{if(e.persisted)closeAll()});
 
 /* ─── Görsel efektler ─── */
 (()=>{
