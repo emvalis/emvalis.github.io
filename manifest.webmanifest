@@ -47,6 +47,17 @@
  ],
  "shortcuts": [
   {
+   "name": "Emvalis CAD",
+   "short_name": "CAD",
+   "url": "/emvalis-cad/?source=shortcut",
+   "icons": [
+    {
+     "src": "icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
    "name": "Hisseli satış hesaplama",
    "short_name": "Hisseli Satış",
    "url": "/hisseli-satis/?source=shortcut",

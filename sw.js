@@ -1,4 +1,4 @@
-const V='emvalis-v26.1',SHELL=['./','index.html','manifest.webmanifest','favicon.svg','icons/icon-192.png','icons/icon-512.png','fonts/sora-latin-wght-normal.woff2','fonts/sora-latin-ext-wght-normal.woff2','fonts/jetbrains-mono-latin-wght-normal.woff2','fonts/jetbrains-mono-latin-ext-wght-normal.woff2'];
+const V='emvalis-v28.0',SHELL=['./','index.html','manifest.webmanifest','css/style.css','js/app.js','favicon.svg','icons/icon-192.png','icons/icon-512.png','fonts/sora-latin-wght-normal.woff2','fonts/sora-latin-ext-wght-normal.woff2','fonts/jetbrains-mono-latin-wght-normal.woff2','fonts/jetbrains-mono-latin-ext-wght-normal.woff2'];
 const scope=new URL(self.registration.scope).pathname;
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
